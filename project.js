@@ -225,29 +225,29 @@ function inject(itemname){
     container.insertAdjacentHTML(
         "beforeend",
         `<div class="Card">
-            <h2 class="itemname" data-item="${itemname}">${itemname}-</h2>
+            <h2 class="itemname" data-item="${itemname}">${itemname}</h2>
             <h3 class="price">$${graphicscardstore[index].price}</h3>
             <img src="${graphicscardstore[index].image}" alt="${itemname}"/>
             <h4 class="brand">${graphicscardstore[index].brand}</h4>
-            <h5 class="generation">-${graphicscardstore[index].generation}</h5>
+            <h5 class="generation">${graphicscardstore[index].generation}</h5>
             <button class="+cart">Add to Cart</button>
         </div>`,
     );
 }
-for(i=0; i<=graphicscardstore.length; i++){
+for(i=0; i<graphicscardstore.length; i++){
     inject(graphicscardstore[i].name)
 }
 const Cards = document.querySelectorAll(".Card");
-const filters = document.querySelectorAll(".filter");
-filters.forEach(btn => {
+const btns = document.querySelectorAll(".filter");
+btns.forEach(btn => {
 btn.addEventListener("click", function(event){
-    const category = event.target.closest(".filter").getAttribute("data-item");
+    const category = event.target.closest(".filter").getAttribute("data-filtertype");
     Cards.forEach(Card => {
         let detail = Card.querySelector("." + category);
         if(category === "all"){
             Card.style.display = "flex";
         }
-        else if(detail && detail.textContent.trim() === filter.textContent.trim()){
+        else if(detail && detail.textContent.trim() === btn.textContent.trim()){
             Card.style.display = "flex";
         }
         else{
