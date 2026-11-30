@@ -202,35 +202,35 @@
         function filterbyprice(minimum, maximum){
             return graphicscardstore.filter(card=>card.price >= minimum && card.price <= maximum )
         }
-    cart = []
-    function addtocart(itemname){
+    const cart = []
+function addtocart(itemname){
         cart.push(graphicscardstore.find((graphicscard)=>graphicscard.name === itemname))
-    }
-    function removefromcart(itemname){
+}
+function removefromcart(itemname){
         cart.splice(cart.indexOf(itemname),1)
+}
+removefromcart("RTX5090")
+function totalcost(cart){
+    cost = 0
+    i = 0
+    while(i+1<=cart.length){
+        cost += cart[i].price
+        i++
     }
-    removefromcart("RTX5090")
-    function totalcost(cart){
-        cost = 0
-        i = 0
-        while(i+1<=cart.length){
-            cost += cart[i].price
-            i++
-        }
-        return cost
-    }
+    return cost
+}
 function inject(itemname){
     const container = document.querySelector(".container");
     let index = graphicscardstore.findIndex(graphicscard => graphicscard.name === itemname)
     container.insertAdjacentHTML(
         "beforeend",
         `<div class="Card">
-            <h2 class="itemname" data-item="${itemname}">${itemname}</h2>
+            <h2 class="itemname">${itemname}</h2>
             <h3 class="price">$${graphicscardstore[index].price}</h3>
             <img src="${graphicscardstore[index].image}" alt="${itemname}"/>
             <h4 class="brand">${graphicscardstore[index].brand}</h4>
             <h5 class="generation">${graphicscardstore[index].generation}</h5>
-            <button class="+cart">Add to Cart</button>
+            <button class="addcart"  data-itemname="${itemname}">Add to Cart</button>
         </div>`,
     );
 }
@@ -257,3 +257,9 @@ btn.addEventListener("click", function(event){
     
 });
 });
+const cartbtns = document.querySelectorAll(".addcart")
+cartbtns.forEach(cartbtn =>{
+    cartbtn.addEventListener("click", function(event){
+        addtocart(event.target.closest(".addcart").getAttribute("data-itemname"));
+    })
+})
