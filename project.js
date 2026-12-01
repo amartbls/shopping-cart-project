@@ -206,9 +206,6 @@
 function addtocart(itemname){
         cart.push(graphicscardstore.find((graphicscard)=>graphicscard.name === itemname))
 }
-//function removefromcart(itemname){
-  //      cart.splice(cart.indexOf(itemname),1)
-//}
 function removefromcart(itemname){
     let index = cart.findIndex(item => item.name === itemname);
     if(index !== -1){
