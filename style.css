@@ -82,3 +82,33 @@ html body{
 .Card button:hover{
     background-color: #2b5aa6;
 }
+#carttitle{
+    text-align: center;
+    font-size: 2.5vw;
+}
+#cart{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    background-color: #e0e0e0;
+}
+.cartitem{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    width: 80%;
+    height: 100px;
+    background-color: bisque;
+    border-radius: 25px;
+}
+.cartitem button{
+    border-radius: 25px;
+    width: 150px;
+    background-color: rgb(255, 100, 100);
+    font-size: 20px;
+    font-family: "Geo", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
