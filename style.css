@@ -17,6 +17,9 @@ html body{
 #title{
     font-size: 2.5vw;
 }
+#titleblock img{
+    height:100%
+}
 #filters{
     display: flex;
     width: 100vw;
