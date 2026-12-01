@@ -206,10 +206,15 @@
 function addtocart(itemname){
         cart.push(graphicscardstore.find((graphicscard)=>graphicscard.name === itemname))
 }
+//function removefromcart(itemname){
+  //      cart.splice(cart.indexOf(itemname),1)
+//}
 function removefromcart(itemname){
-        cart.splice(cart.indexOf(itemname),1)
+    let index = cart.findIndex(item => item.name === itemname);
+    if(index !== -1){
+        cart.splice(index, 1);
+    }
 }
-removefromcart("RTX5090")
 function totalcost(cart){
     cost = 0
     i = 0
@@ -257,9 +262,39 @@ btn.addEventListener("click", function(event){
     
 });
 });
+function showcart(itemname){
+    const cartcontainer = document.querySelector("#cart");
+    let cartindex = cart.findIndex(cart => cart.name === itemname)
+    cartcontainer.insertAdjacentHTML(
+        "beforeend",
+        `<div class="cartitem">
+            <img src="${cart[cartindex].image}" alt="${itemname}"/>
+            <h2 class="cartitemname">${itemname}</h2>
+            <h3 class="cartprice">$${cart[cartindex].price}</h3>
+            <button class="removecart" data-itemname="${itemname}">Remove from Cart</button>
+        </div>`,
+    );
+}
+function updatecart(){
+    const cartcontainer = document.querySelector("#cart");
+    cartcontainer.innerHTML = "";
+    for(let i = 0; i < cart.length; i++){
+        showcart(cart[i].name);
+    }
+    const carttitle = document.querySelector("#carttitle");
+    carttitle.textContent = `Cart Total: $${totalcost(cart)}`;
+}
 const cartbtns = document.querySelectorAll(".addcart")
 cartbtns.forEach(cartbtn =>{
     cartbtn.addEventListener("click", function(event){
         addtocart(event.target.closest(".addcart").getAttribute("data-itemname"));
+        updatecart();
     })
 })
+const cartcontainer = document.querySelector("#Cart");
+cartcontainer.addEventListener("click", function(event){
+    const removebtn = event.target.closest(".removecart");
+        const itemname = removebtn.getAttribute("data-itemname");
+        removefromcart(itemname);
+        updatecart();
+});
